@@ -7,11 +7,10 @@ All of the scripts used to process the amplicon data, perform statistical analys
 # Obtaining data files
 All of the key data files that are required in order to replicate the statistical analysis and reproduce all of the figures presented in our manuscript are provided under the [Data_files](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Data_files) section of this repository.
 
-This directory consists of a set of csv/txt files along with a sub-directory called ctd_profiles. The complete Data_files directory should be downloaded.
+This directory consists of a set of csv/txt files. The complete Data_files directory should be downloaded. 
 
-After downloading, the only other step that needs to be taken, is to unzip the files provided in the ctd_profiles sub-directory - these were compressed due to the large size of some of the files.
+After downloading, the only other step that needs to be taken, is to set the downloaded directory as your 'Working directory' in each of the R scripts provided. 
 
-Once this is complete, then set the Data_files directory as your working directory in the R script and you are good to go.
 # Generation of amplicon sequence variants
 
 Amplicon sequence variants (ASVs) were generated following the DADA2 pipeline - see .
