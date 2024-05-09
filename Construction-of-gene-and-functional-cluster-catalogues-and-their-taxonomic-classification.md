@@ -64,5 +64,5 @@ The mean depth of single-copy ribosomal proteins from each sample were used to n
 
 # Gene cluster taxonomic classification
 
-To further enrich the information contained within the gene cluster catalogue, we performed a taxonomic classification against GTDB species representatives. This was undertaken using a custom pipeline that we have described previously - see here for detailed overview.
+To further enrich the information contained within the gene cluster catalogue, we performed a taxonomic classification against GTDB species representatives. This was undertaken using a custom pipeline that we have described previously - [see here for detailed overview](https://github.com/tpriest0/FRAM_STRAIT_WSC20_data_analysis/wiki/Taxonomic-and-functional-profiling-of-PacBio-HiFi-read-metagenomes).
 
