@@ -5,7 +5,7 @@ The amplicon data comprised both 16S rRNA gene sequences obtained from 97 time p
 All of the scripts used to process the amplicon data, perform statistical analysis and generate the figures presented in the paper are provided under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository while the necessary data files required to run the scripts are available under the [Data_files](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Data_files) section. This wiki page aims to provide a more broad overview to accompany those scripts, but the scripts themselves are commented sufficiently that they should, hopefully, be easy to follow.
 
 # Obtaining data files
-All of the key data files that are required in order to replicate the statistical analysis and reproduce all of the figures presented in our manuscript are provided under the [Data_files](https://github.com/tpriest0/FRAM_STRAIT_WSC20_data_analysis/tree/main/Data_files) section of this repository.
+All of the key data files that are required in order to replicate the statistical analysis and reproduce all of the figures presented in our manuscript are provided under the [Data_files](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Data_files) section of this repository.
 
 This directory consists of a set of csv/txt files along with a sub-directory called ctd_profiles. The complete Data_files directory should be downloaded.
 
