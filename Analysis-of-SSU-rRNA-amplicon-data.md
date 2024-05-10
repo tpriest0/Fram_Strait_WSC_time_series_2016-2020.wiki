@@ -2,7 +2,11 @@ This wiki page provides an overview of the analysis conducted on the SSU rRNA am
 
 The amplicon data comprised both 16S rRNA gene sequences obtained from 97 time points along with 18S rRNA gene sequences obtained from 96 time points between 2016 - 2020 in the West Spitsbergen Current. 
  
-All of the scripts used to process the amplicon data, perform statistical analysis and generate the figures presented in the paper are provided under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository while the necessary data files required to run the scripts are available under the [Data_files](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Data_files) section. This wiki page aims to provide a more broad overview to accompany those scripts, but the scripts themselves are commented sufficiently that they should, hopefully, be easy to follow.
+All of the scripts used to process the amplicon data, perform statistical analysis and generate the figures presented in the paper are provided under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository.
+
+In order to be able to execute the scripts, we have placed all of the necessary derived data files under a single repository [here](https://doi.org/10.17617/3.CA8MQY). All the data files in that repository should be downloaded into a single directory and that directory should be set as the 'working directory' in the R scripts.
+
+On this wiki page, we provide a broad overview of the steps taken during the analysis, but the scripts themselves are commented sufficiently that they should, hopefully, be easy to follow.
 
 # Obtaining data files
 All of the key data files that are required in order to replicate the statistical analysis and reproduce all of the figures presented in our manuscript are provided under the [Data_files](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Data_files) section of this repository.
