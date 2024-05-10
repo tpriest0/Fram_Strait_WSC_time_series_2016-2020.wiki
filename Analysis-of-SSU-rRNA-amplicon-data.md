@@ -8,13 +8,6 @@ In order to be able to execute the scripts, we have placed all of the necessary 
 
 On this wiki page, we provide a broad overview of the steps taken during the analysis, but the scripts themselves are commented sufficiently that they should, hopefully, be easy to follow.
 
-# Obtaining data files
-All of the key data files that are required in order to replicate the statistical analysis and reproduce all of the figures presented in our manuscript are provided under the [Data_files](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Data_files) section of this repository.
-
-This directory consists of a set of csv/txt files. The complete Data_files directory should be downloaded. 
-
-After downloading, the only other step that needs to be taken, is to set the downloaded directory as your 'Working directory' in each of the R scripts provided. 
-
 # Generation of amplicon sequence variants
 
 Amplicon sequence variants (ASVs) were generated following the DADA2 pipeline - see .
