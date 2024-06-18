@@ -14,7 +14,7 @@ Amplicon sequence variants (ASVs) were generated following the DADA2 pipeline - 
 
 # Preprocessing of amplicon sequence variants
 
-Prior to conducting any analysis, the amplicon sequence variant tables and metagenome gene cluster profiles were pre-processed using the script - [FRAM_RAS_WSC_time_series_data_preprocessing.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_data_preprocessing.R).
+Prior to conducting any analysis, the amplicon sequence variant tables and metagenome gene cluster profiles were pre-processed using the script - [FRAM_RAS_WSC_time_series_preprocessing_data.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_preprocessing_data.R).
 
 Pre-processing of amplicon sequence variants included:
 1) Remove ASVs present in <3 samples with <3 counts
