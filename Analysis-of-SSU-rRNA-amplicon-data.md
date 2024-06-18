@@ -23,6 +23,7 @@ Pre-processing of amplicon sequence variants included:
 `mic_smallest_count <- min(colSums(filtered_asv_count_table))`
 
 `t(rrarefy(t(filtered_asv_count_table), mic_smallest_count))`
+
 2) Generate relative abundance profile after filtering ASVs using the 'decostand' function of vegan -
 
 `decostand(., method="total", MARGIN=2)`
