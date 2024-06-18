@@ -8,9 +8,18 @@ In order to be able to execute the scripts, we have placed all of the necessary 
 
 On this wiki page, we provide a broad overview of the steps taken during the analysis along with example code of how certain functions were run, but to recreate the analysis then use the provided scripts and data files.
 
+# Assessment of environmental conditions over time
+
+Changes in environmental conditions over time were visualised to create Figure 1b in the manuscript, the code for which is provided in [FRAM_RAS_WSC_time_series_environmental_conditions.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_environmental_conditions.R)
+
 # Generation of amplicon sequence variants
 
-Amplicon sequence variants (ASVs) were generated following the DADA2 pipeline - see .
+The 16S and 18S rRNA gene sequences were processed into Amplicon sequence variants (ASVs) using a DADA2 pipeline. This pipeline has been consistently applied to all SSU rRNA gene amplicon data generated from the FRAM observatory and is detailed under the [FRAM_eDNA repository](https://github.com/matthiaswietz/FRAM_eDNA).
+
+In brief:
+1) The sequences files were processed according to runs on the Illumina sequencing platform. An example script of how a single run is processed can be found [here](https://github.com/matthiaswietz/FRAM_eDNA/blob/main/bac_processing/bac_BLVR5.Rmd)
+2) After all runs have been processed, all ASV tables generated for a primer set are merged using the 'mergeSequenceTable' function of DADA2. An example script of how this is performed can be found [here](https://github.com/matthiaswietz/FRAM_eDNA/blob/main/bac_processing/MergeChimTax.R)
+3) Chimeras are subsequently removed from the merged ASV tables and taxonomy is assigned against the SILVA NR99 v138 (for prokaryotes) and PR2 (for eukaryotes) - see example code [here](https://github.com/matthiaswietz/FRAM_eDNA/blob/main/bac_processing/MergeChimTax.R)
 
 # Preprocessing of amplicon sequence variants
 
