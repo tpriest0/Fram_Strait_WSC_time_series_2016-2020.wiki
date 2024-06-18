@@ -114,5 +114,18 @@ We identified the ASVs and gene clusters that exhibited a single oscillation in 
 2) Positive correlation coefficients >0.7 that had a p-value <0.05 were selected and used to construct a co-occurrence network with the igraph pacakage.
 3) The resulting network was visualised and annotated using Cytoscape with the 'Edge-weight Spring-Embedded Layout'.
 
+# Analysis of network modules
+
+Based on the correlation between ASVs and functional clusters oscillation signals, modules were identified within the network. Modules comprise ASVs and functional clusters that exhibit co-occurring oscillations. Analysis of the network modules was performed using the [FRAM_RAS_WSC_time_series_network_module_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_network_module_analysis.R) script.
+
+A brief outline of the analysis steps:
+1) Determine the number of ASVs/functional clusters within each module
+2) Determine the fraction of the community (relative abundance) captured by the modules ASVs and functional clusters (Figure 4)
+3) Assess the fluctuations in relative abundance of modules with environmental conditions - undertaken following the same analysis outlined under 'Assess changes in alpha-diversity across environmental gradients'
+4) Compare the taxonomic and functional composition of modules (Figure 6)
+> Taxonomic composition: we compared the ten most abundant ASVs in each module
+> Functional composition based on KEGG metabolisms: functional clusters annotated by KEGG were mapped to KEGG metabolic modules. The focus of the analysis was on KEGG 'Energy metabolism' modules along with the 10 KEGG metabolic modules that exhibited the largest variance across the network modules. 
+> Functional composition based on Carbohydrate-Active Enyzmes (CAZymes): In addition to assessing KEGG metabolisms, we also compared the functional clusters that were annotated as CAZymes.
+5) Identify microeukaryotic ASVs that co-oscillated with the microbial ASVs within network modules. Pearson's correlations between microeukaryotic and microbial ASVs were performed. Those with a positive coefficient >0.7 and a an adjusted p-value <0.05 were retained. These correlations were then visualised as a Chord Diagram (Figure 7) 
 
 
