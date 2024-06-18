@@ -19,9 +19,12 @@ Prior to conducting any analysis, the amplicon sequence variant tables and metag
 Pre-processing of amplicon sequence variants included:
 1) Remove ASVs present in <3 samples with <3 counts
 2) Generate rarefied taxonomic profile after filtering ASVs using the 'rrarefy' function of vegan -
+
 `mic_smallest_count <- min(colSums(filtered_asv_count_table))`
+
 `t(rrarefy(t(filtered_asv_count_table), mic_smallest_count))`
 2) Generate relative abundance profile after filtering ASVs using the 'decostand' function of vegan -
+
 `decostand(., method="total", MARGIN=2)`
 
 Pre-processing of metagenome gene cluster profile included:
