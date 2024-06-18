@@ -6,7 +6,7 @@ All of the scripts used to process the amplicon data, perform statistical analys
 
 In order to be able to execute the scripts, we have placed all of the necessary derived data files under a single repository [here](https://doi.org/10.17617/3.CA8MQY). All the data files in that repository should be downloaded into a single directory and that directory should be set as the 'working directory' in the R scripts.
 
-On this wiki page, we provide a broad overview of the steps taken during the analysis, but the scripts themselves are commented sufficiently that they should, hopefully, be easy to follow.
+On this wiki page, we provide a broad overview of the steps taken during the analysis along with example code of how certain functions were run, but to recreate the analysis then use the provided scripts and data files.
 
 # Generation of amplicon sequence variants
 
@@ -19,7 +19,7 @@ Prior to conducting any analysis, the amplicon sequence variant tables and metag
 Pre-processing of amplicon sequence variants included:
 1) Remove ASVs present in <3 samples with <3 counts
 2) Generate rarefied taxonomic profile after filtering ASVs
-2) Generate relative abundance profile after filtering ASVs
+2) Generate relative abundance profile after filtering ASVs using the 'decostand' function of vegan (`decostand(., method="total", MARGIN=2)`)
 
 Pre-processing of metagenome gene cluster profile included:
 1) Normalisation of gene cluster counts based on the number of estimated genomes sequenced in each metagenome
