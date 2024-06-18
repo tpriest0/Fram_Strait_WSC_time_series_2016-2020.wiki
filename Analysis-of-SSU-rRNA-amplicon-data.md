@@ -87,19 +87,21 @@ A brief overview of the steps taken:
 
 # Analysing the oscillation signals of ASVs and gene clusters
 
-We analysed the oscillation signals using the script - [FRAM_RAS_WSC_time_series_assess_oscillation_signal_frequencies.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_assess_oscillation_signal_frequencies.R).
+We analysed the oscillation signals using the script - [FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R).
 
 The analysis was conducted as follows:
 1) Determine the number of ASVs/gene clusters with different oscillation signal frequencies, e.g. one, two, three oscillation signals each year.
 2) Determine the fraction of the community captured by the ASVs/gene clusters with different oscillation frequencies
 3) Visualise the above two statistics
-4) Filter the ASV and gene cluster relative abundance tables to retain only those with a single oscillation signal each annual cycle. These tables were then used as an input to the Network analysis.
+4) Assess the timing of oscillations across years, i.e. what proportion recurred consistently within a 30-day window.
+4) Filter the ASV and gene cluster relative abundance tables to retain only those with a single oscillation signal each annual cycle. 
+5) Group annually oscillating gene clusters by functional annotation (according to matching EGGNOG seed ortholog).
 
 # Network analysis
 
-We identified the ASVs and gene clusters that exhibited a single oscillation in each annual cycle, outlined above. From these, we built a co-occurrence network according to the following steps:
+We identified the ASVs and gene clusters that exhibited a single oscillation in each annual cycle, outlined above. We then used the relative abundance of annually oscillating ASVs and annually oscillating functions (see no. 5 above) to build a co-occurrence network according to the following steps:
 
-1) The signals of annually oscillating ASVs and gene clusters were compared through pairwise Pearson's correlation, with multiple testing correction using the 'FDR' method.
+1) The signals of annually oscillating ASVs and functional clusters were compared through pairwise Pearson's correlation, with multiple testing correction using the 'FDR' method.
 2) Positive correlation coefficients >0.7 that had a p-value <0.05 were selected and used to construct a co-occurrence network with the igraph pacakage.
 3) The resulting network was visualised and annotated using Cytoscape with the 'Edge-weight Spring-Embedded Layout'.
 
