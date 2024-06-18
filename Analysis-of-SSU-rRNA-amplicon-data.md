@@ -26,7 +26,7 @@ Pre-processing of amplicon sequence variants included:
 
 2) Generate relative abundance profile after filtering ASVs using the 'decostand' function of vegan -
 
-`decostand(., method="total", MARGIN=2)`
+`decostand(filtered_asv_count_table, method="total", MARGIN=2)`
 
 Pre-processing of metagenome gene cluster profile included:
 1) Normalisation of gene cluster counts based on the number of estimated genomes sequenced in each metagenome
