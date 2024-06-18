@@ -64,13 +64,12 @@ From the NMDS ordination, we extracted the X and Y coordinates, combined this wi
   left_join(sample_meta, by="RAS_id") %>%
   mutate(month = factor(month, levels=c("Jan","Feb","Mar","Apr","May",
                                         "Jun","Jul","Aug","Sep","Oct",
-                                        "Nov","Dec")))
+                                        "Nov","Dec")))`
  
- mic_nmds_month_hulls = 
+`mic_nmds_month_hulls = 
   mic_asv_hel_bray_nmds_w_meta %>%
   group_by(month) %>%
-  slice(chull(MDS1,MDS2))
-`
+  slice(chull(MDS1,MDS2))`
 
 # PAGE STILL UNDER CONSTRUCTION
 
