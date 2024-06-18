@@ -60,8 +60,11 @@ Bray-Curtis dissimilarities were visualised using Non-Metric Multi-Dimensional (
 From the NMDS ordination, we extracted the X and Y coordinates, combined this with contextual information on samples and then calculated the convex hull area of samples derived from the same month to provide a proxy for how similar the recurrent communities were each year. Example code:
 
 `mic_asv_hel_bray_nmds_w_meta = as.data.frame(mic_asv_hel_bray_nmds$points) %>%
+  
   tibble::rownames_to_column(., var="RAS_id") %>%
+  
   left_join(sample_meta, by="RAS_id") %>%
+  
   mutate(month = factor(month, levels=c("Jan","Feb","Mar","Apr","May",
                                         "Jun","Jul","Aug","Sep","Oct",
                                         "Nov","Dec")))`
