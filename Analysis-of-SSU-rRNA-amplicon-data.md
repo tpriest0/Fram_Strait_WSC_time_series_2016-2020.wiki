@@ -14,11 +14,20 @@ Amplicon sequence variants (ASVs) were generated following the DADA2 pipeline - 
 
 # Preprocessing of amplicon sequence variants
 
-Prior to performing any analyses on the amplicon data, we removed all ASVs with <3 counts in <3 samples. 
+Prior to conducting any analysis, the amplicon sequence variant tables and metagenome gene cluster profiles were pre-processed using the script - [FRAM_RAS_WSC_time_series_data_preprocessing.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_data_preprocessing.R).
+
+Pre-processing of amplicon sequence variants included:
+1) Remove ASVs present in <3 samples with <3 counts
+2) Generate rarefied taxonomic profile after filtering ASVs
+2) Generate relative abundance profile after filtering ASVs
+
+Pre-processing of metagenome gene cluster profile included:
+1) Normalisation of gene cluster counts based on the number of estimated genomes sequenced in each metagenome
+2) Generate relative abundance profile after normalising gene cluster counts
 
 # Alpha diversity
 
-We compared all samples through several alpha-diversity metrics, including richness, evenness and Shannon diversity. To calculate these metrics, we performed an iterative process of rarefying the ASV count data followed by metric calculation. In total, 100 iterations were performed and the final metrics presented in Figure 2 of the paper represent the mean values of the 100 iterations. 
+We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). To do this, we rarefied the ASV profiles and calculated each metric 100 times. From this, we calculated the mean and standard error of each metric. The values presented in Figure 2 of the paper represent the mean values of the 100 iterations. 
 
 Performing such iterations provides a more robust estimation of alpha diversity and prevents potentially spurious calculations that could occur if a large number of the ASVs are present at low abundances, and thus could be differentially lost through rarefying.
 
