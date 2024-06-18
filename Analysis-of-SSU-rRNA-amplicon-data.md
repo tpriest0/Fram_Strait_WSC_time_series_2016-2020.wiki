@@ -87,7 +87,7 @@ A brief overview of the steps taken:
 
 # Analysing the oscillation signals of ASVs and gene clusters
 
-We analysed the oscillation signals using the script - [assess_oscillation_signal_frequencies.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/assess_oscillation_signal_frequencies.R).
+We analysed the oscillation signals using the script - [FRAM_RAS_WSC_time_series_assess_oscillation_signal_frequencies.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_assess_oscillation_signal_frequencies.R).
 
 The analysis was conducted as follows:
 1) Determine the number of ASVs/gene clusters with different oscillation signal frequencies, e.g. one, two, three oscillation signals each year.
