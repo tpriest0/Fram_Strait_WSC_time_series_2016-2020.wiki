@@ -122,7 +122,7 @@ A brief outline of the analysis steps:
 1) Determine the number of ASVs/functional clusters within each module
 2) Determine the fraction of the community (relative abundance) captured by the modules ASVs and functional clusters (Figure 4)
 3) Assess the fluctuations in relative abundance of modules with environmental conditions - undertaken following the same analysis outlined under 'Assess changes in alpha-diversity across environmental gradients'
-4) Compare the taxonomic and functional composition of modules (Figure 6)
+4) Compare the taxonomic and functional composition of modules (Figure 5)
       - Taxonomic composition: we compared the ten most abundant ASVs in each module
       
       - Functional composition based on KEGG metabolisms: functional clusters annotated by KEGG were mapped to KEGG metabolic modules. The focus of the 
@@ -130,6 +130,6 @@ A brief outline of the analysis steps:
       modules. 
       
       - Functional composition based on Carbohydrate-Active Enyzmes (CAZymes): In addition to assessing KEGG metabolisms, we also compared the functional clusters that were annotated as CAZymes.
-5) Identify microeukaryotic ASVs that co-oscillated with the microbial ASVs within network modules. Pearson's correlations between microeukaryotic and microbial ASVs were performed. Those with a positive coefficient >0.7 and a an adjusted p-value <0.05 were retained. These correlations were then visualised as a Chord Diagram (Figure 7) 
+5) Identify microeukaryotic ASVs that co-oscillated with the microbial ASVs within network modules. Pearson's correlations between microeukaryotic and microbial ASVs were performed. Those with a positive coefficient >0.7 and a an adjusted p-value <0.05 were retained. These correlations were then visualised as a Chord Diagram (Figure 6) 
 
 
