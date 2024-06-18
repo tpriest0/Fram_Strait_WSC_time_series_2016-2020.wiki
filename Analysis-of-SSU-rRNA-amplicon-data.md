@@ -27,13 +27,50 @@ Pre-processing of metagenome gene cluster profile included:
 
 # Alpha diversity
 
+### Calculating alpha-diversity metrics
+
 We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). To do this, we rarefied the ASV profiles and calculated each metric 100 times. From this, we calculated the mean and standard error of each metric. The values presented in Figure 2 of the paper represent the mean values of the 100 iterations. 
 
 Performing such iterations provides a more robust estimation of alpha diversity and prevents potentially spurious calculations that could occur if a large number of the ASVs are present at low abundances, and thus could be differentially lost through rarefying.
 
+### Assess changes in alpha-diversity across environmental gradients
+
+To gain insights into how the alpha diversity of microbial and microeukaryotic community changes across environmental gradients, we leveraged a correlation-based analysis. The analysis was performed as follows:
+
+1) The measured environmental parameters (Mixed layer depth, temperature, chlorophyll a, salinity, oxygen concentration, carbon dioxide, pH and photosynthetically active radiation) were first standardiswed to zero-mean variance.
+2) Run Pearson's correlation between each alpha-diversity metric and each environmental parameter
+3) Apply multiple testing correction using the Bonferonni method
+4) Retain correlation coefficients with a p-value <0.05
+5) Calculate upper and lower confidence intervals for retained correlation coefficients
+6) Visualise significant correlations as a heatmap (Figure 2)
+
 # Beta diversity
 
-To compare the composition of communities over time, we compared their Bray-Curtis dissimilarities. 
+We compared how the composition of microbial and microeukaryotic communities changed over time through Bray-Curtis dissimilarities. The ASV count data was first subject to hellinger transformation prior to the calculation of Bray-Curtis dissimilarities. Example code:
+
+`mic_asv_hel_bray = mic_asv_filt_raw %>%
+  decostand(., method="hellinger", MARGIN=2) %>%
+  t() %>%
+  vegdist(., method="bray")`
+
+Bray-Curtis dissimilarities were visualised using Non-Metric Multi-Dimensional (NMDS). Example code:
+
+`mic_asv_hel_bray_nmds = metaMDS(mic_asv_hel_bray, distance="bray", k=2, pc=T, autotransform=T, stepacross=T, center=T)`
+
+From the NMDS ordination, we extracted the X and Y coordinates, combined this with contextual information on samples and then calculated the convex hull area of samples derived from the same month to provide a proxy for how similar the recurrent communities were each year. Example code:
+
+`mic_asv_hel_bray_nmds_w_meta = as.data.frame(mic_asv_hel_bray_nmds$points) %>%
+  tibble::rownames_to_column(., var="RAS_id") %>%
+  left_join(sample_meta, by="RAS_id") %>%
+  mutate(month = factor(month, levels=c("Jan","Feb","Mar","Apr","May",
+                                        "Jun","Jul","Aug","Sep","Oct",
+                                        "Nov","Dec")))
+ 
+ mic_nmds_month_hulls = 
+  mic_asv_hel_bray_nmds_w_meta %>%
+  group_by(month) %>%
+  slice(chull(MDS1,MDS2))
+`
 
 # PAGE STILL UNDER CONSTRUCTION
 
