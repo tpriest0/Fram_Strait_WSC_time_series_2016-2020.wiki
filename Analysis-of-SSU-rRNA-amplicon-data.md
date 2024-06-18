@@ -36,7 +36,9 @@ Pre-processing of metagenome gene cluster profile included:
 
 ### Calculating alpha-diversity metrics
 
-We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). To do this, we rarefied the ASV profiles and calculated each metric 100 times. From this, we calculated the mean and standard error of each metric. The values presented in Figure 2 of the paper represent the mean values of the 100 iterations. 
+We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). 
+
+To do this, we rarefied the ASV profiles and calculated each metric 100 times. From this, we calculated the mean and standard error of each metric. The values presented in Figure 2 of the paper represent the mean values of the 100 iterations. (see 'calculate_alpha_div' function in above script).
 
 Performing such iterations provides a more robust estimation of alpha diversity and prevents potentially spurious calculations that could occur if a large number of the ASVs are present at low abundances, and thus could be differentially lost through rarefying.
 
@@ -44,41 +46,62 @@ Performing such iterations provides a more robust estimation of alpha diversity 
 
 To gain insights into how the alpha diversity of microbial and microeukaryotic community changes across environmental gradients, we leveraged a correlation-based analysis. The analysis was performed as follows:
 
-1) The measured environmental parameters (Mixed layer depth, temperature, chlorophyll a, salinity, oxygen concentration, carbon dioxide, pH and photosynthetically active radiation) were first standardiswed to zero-mean variance.
-2) Run Pearson's correlation between each alpha-diversity metric and each environmental parameter
-3) Apply multiple testing correction using the Bonferonni method
+1) The measured environmental parameters (Mixed layer depth, temperature, chlorophyll a, salinity, oxygen concentration, carbon dioxide, pH and photosynthetically active radiation) were first standardised to zero-mean variance using the 'decostand' function of vegan -
+
+`decostand(meta_data, method="standardize", MARGIN=2, na.rm=T)`
+
+2) Run Pearson's correlation between each alpha-diversity metric and each environmental parameter (see 'diversity_vs_env_correlation' function in above script)
+3) Apply multiple testing correction using the Bonferonni method with the 'p.adjust' function - 
+
+`p.adjust(cor_df$p, method = "bonferroni")`
+
 4) Retain correlation coefficients with a p-value <0.05
-5) Calculate upper and lower confidence intervals for retained correlation coefficients
+5) Calculate upper and lower confidence intervals for retained correlation coefficients (see 'calculate_ci' function in above script)
 6) Visualise significant correlations as a heatmap (Figure 2)
 
 # Beta diversity
 
-We compared how the composition of microbial and microeukaryotic communities changed over time through Bray-Curtis dissimilarities, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). The ASV count data was first subject to hellinger transformation prior to the calculation of Bray-Curtis dissimilarities. Example code:
+We compared how the composition of microbial and microeukaryotic communities changed over time through Bray-Curtis dissimilarities, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). 
 
-`mic_asv_hel_bray = mic_asv_filt_raw %>%
-  decostand(., method="hellinger", MARGIN=2) %>%
-  t() %>%
-  vegdist(., method="bray")`
+1) Filter ASV count table was subject to hellinger transformation using the 'decostand' function of vegan - 
 
-Bray-Curtis dissimilarities were visualised using Non-Metric Multi-Dimensional (NMDS). Example code:
+`decostand(filtered_asv_count_table, method="hellinger", MARGIN=2)`
 
-`mic_asv_hel_bray_nmds = metaMDS(mic_asv_hel_bray, distance="bray", k=2, pc=T, autotransform=T, stepacross=T, center=T)`
+2) Bray-Curtis dissimilarities between samples were calculated from the hellinger-transformed counts using the 'vegdist' function of vegan - 
 
-From the NMDS ordination, we extracted the X and Y coordinates, combined this with contextual information on samples and then calculated the convex hull area of samples derived from the same month to provide a proxy for how similar the recurrent communities were each year. Example code:
+`vegdist(hellinger_transformed_counts, method="bray")`
 
-`mic_asv_hel_bray_nmds_w_meta = as.data.frame(mic_asv_hel_bray_nmds$points) %>%
-  tibble::rownames_to_column(., var="RAS_id") %>%
-  left_join(sample_meta, by="RAS_id") %>%
-  mutate(month = factor(month, levels=c("Jan","Feb","Mar","Apr","May",
-                                        "Jun","Jul","Aug","Sep","Oct",
-                                        "Nov","Dec")))`
- 
-`mic_nmds_month_hulls = 
-  mic_asv_hel_bray_nmds_w_meta %>%
-  group_by(month) %>%
-  slice(chull(MDS1,MDS2))`
+3) Bray-Curtis dissimilarities were ordinated using Non-Metric Multi-Dimensional scaling (NMDS) using the 'metaMDS' function of vegan - 
 
-# PAGE STILL UNDER CONSTRUCTION
+`metaMDS(bray_curtis_table, distance="bray", k=2, pc=T, autotransform=T, stepacross=T, center=T)`
+
+4) The convex hull areas of samples derived from the same month were calculated to provide a proxy for how similar the recurrent communities were each year.
+
+# Determination of oscillation signals
+
+The relative abundance profile of filtered ASVs and metagenome gene clusters were used to calculate oscillation signals. The scripts required for this are available under the following repository - .
+
+A brief overview of the steps taken:
+1) For each ASV and gene cluster, a time-series signal was calculated using the 'segmenTier/SegmenTools packages from the relative abundance values. 
+2) The time-series signals were extracted using the 'fprocessTimeseries' function from the 'segmenTier' package.
+
+# Analysing the oscillation signals of ASVs and gene clusters
+
+We analysed the oscillation signals using the script - [assess_oscillation_signal_frequencies.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/assess_oscillation_signal_frequencies.R).
+
+The analysis was conducted as follows:
+1) Determine the number of ASVs/gene clusters with different oscillation signal frequencies, e.g. one, two, three oscillation signals each year.
+2) Determine the fraction of the community captured by the ASVs/gene clusters with different oscillation frequencies
+3) Visualise the above two statistics
+4) Filter the ASV and gene cluster relative abundance tables to retain only those with a single oscillation signal each annual cycle. These tables were then used as an input to the Network analysis.
+
+# Network analysis
+
+We identified the ASVs and gene clusters that exhibited a single oscillation in each annual cycle, outlined above. From these, we built a co-occurrence network according to the following steps:
+
+1) The signals of annually oscillating ASVs and gene clusters were compared through pairwise Pearson's correlation, with multiple testing correction using the 'FDR' method.
+2) Positive correlation coefficients >0.7 that had a p-value <0.05 were selected and used to construct a co-occurrence network with the igraph pacakage.
+3) The resulting network was visualised and annotated using Cytoscape with the 'Edge-weight Spring-Embedded Layout'.
 
 
 
