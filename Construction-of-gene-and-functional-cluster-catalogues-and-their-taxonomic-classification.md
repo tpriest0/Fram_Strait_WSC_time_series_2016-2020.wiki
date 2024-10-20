@@ -18,9 +18,9 @@ The resulting ORFs from each of the 47 metagenomes were concatenated into a sing
 
 `mmseqs createsubdb output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps` 
 
-`mmseqs convert2fasta output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps output_files/FRAM_RAS_F4_proteins_all_cluster_reps.fasta`
+`mmseqs convert2fasta output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps output_files/GENE_CLUSTER_REPS.fa`
 
-`mmseqs createtsv output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all_cluster_reps.info.txt --threads 100`
+`mmseqs createtsv output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/GENE_CLUSTER_REPS-info.txt --threads 100`
 
 # Functional annotation of gene catalogue
 
