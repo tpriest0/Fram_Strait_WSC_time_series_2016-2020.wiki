@@ -12,15 +12,15 @@ Open-reading frames were predicted using FragGeneScan with the following setting
 
 The resulting ORFs from each of the 47 metagenomes were concatenated into a single file (denoted below as INPUT_ORFS.faa). The concatenated ORF file (in nucleotide format) was used as an input for MMSeqs2 to group genes into clusters at a threshold of 95% nucleotide identity, using the following code:
 
-`mmseqs createdb INPUT_ORFS.fa output_files/FRAM_RAS_F4_proteins_all-nt-db
+`mmseqs createdb INPUT_ORFS.fa output_files/FRAM_RAS_F4_proteins_all-nt-db`
 
-mmseqs cluster output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/tmp --min-seq-id 0.95 -c 0.6 --threads 100 --cluster-reassign
+`mmseqs cluster output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/tmp --min-seq-id 0.95 -c 0.6 --threads 100 --cluster-reassign`
 
-mmseqs createsubdb output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps 
+`mmseqs createsubdb output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps` 
 
-mmseqs convert2fasta output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps output_files/FRAM_RAS_F4_proteins_all_cluster_reps.fasta
+`mmseqs convert2fasta output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps output_files/FRAM_RAS_F4_proteins_all_cluster_reps.fasta`
 
-mmseqs createtsv output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all_cluster_reps.info.txt --threads 100`
+`mmseqs createtsv output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all_cluster_reps.info.txt --threads 100`
 
 # Functional annotation of gene catalogue
 
