@@ -4,15 +4,23 @@ Throughout this wiki, wherever lines of code are presented, they aim to showcase
 
 # Construction of non-redundant gene catalogue
 
-To build a microbiome-scale, non-redundant gene catalogue we utilised the raw PacBio HiFi reads.
+To build a microbiome scale, non-redundant gene catalogue we utilised the raw PacBio HiFi reads.
 
 Open-reading frames were predicted using FragGeneScan with the following settings:
 
 `run_FragGeneScan.pl -genome=INPUTFILE.fa -out=OUTPUTFILE_PREFIX -complete=1 -train=sanger_5 -threads=30`
 
-The resulting ORFs from each of the 47 metagenomes were concatenated into a single file (denoted below as INPUT_ORFS.faa). The concatenated ORF file (in nucleotide format) was used as an input for cd-hit to group genes into clusters at a threshold of 95% nucleotide identity, using the following code:
+The resulting ORFs from each of the 47 metagenomes were concatenated into a single file (denoted below as INPUT_ORFS.faa). The concatenated ORF file (in nucleotide format) was used as an input for MMSeqs2 to group genes into clusters at a threshold of 95% nucleotide identity, using the following code:
 
-`cd-hit -g 1 -aS 0.6 -d 0 -T 24 -M 300000 -c 0.95 -o cdhit_output/OUTPUT_PREFIX -i INPUT_ORFS.fa`
+`mmseqs createdb INPUT_ORFS.fa output_files/FRAM_RAS_F4_proteins_all-nt-db
+
+mmseqs cluster output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/tmp --min-seq-id 0.95 -c 0.6 --threads 100 --cluster-reassign
+
+mmseqs createsubdb output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps 
+
+mmseqs convert2fasta output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db-reps output_files/FRAM_RAS_F4_proteins_all_cluster_reps.fasta
+
+mmseqs createtsv output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/FRAM_RAS_F4_proteins_all_cluster_reps.info.txt --threads 100`
 
 # Functional annotation of gene catalogue
 
