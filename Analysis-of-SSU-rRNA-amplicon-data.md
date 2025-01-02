@@ -70,7 +70,7 @@ To gain insights into how the alpha diversity of microbial and microeukaryotic c
 
 # Beta diversity
 
-We compared how the composition of microbial and microeukaryotic communities changed over time through Bray-Curtis dissimilarities, using the script - [FRAM_RAS_WSC_time_series_community_diversity_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_community_diversity_analysis.R). 
+We compared how the composition of microbial and microeukaryotic communities changed over time through Bray-Curtis dissimilarities, using the script - [FRAM_RAS_WSC_time_series_env_conditions_and_diversity.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_env_conditions_and_diversity.R). 
 
 1) Filter ASV count table was subject to hellinger transformation using the 'decostand' function of vegan - 
 
