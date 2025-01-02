@@ -44,5 +44,5 @@ The abundance of species-representative MAGs was determined based on the average
 
 The abundance values of the MAGs were analysed using the script: 
 
-
+https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_MAG_abundance_and_composition.r
 
