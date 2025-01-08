@@ -85,12 +85,3 @@ We compared how the composition of microbial and microeukaryotic communities cha
 `metaMDS(bray_curtis_table, distance="bray", k=2, pc=T, autotransform=T, stepacross=T, center=T)`
 
 4) The convex hull areas of samples derived from the same month were calculated to provide a proxy for how similar the recurrent communities were each year.
-
-# Determination of oscillation signals
-
-The relative abundance profile of filtered ASVs and metagenome gene clusters were used to calculate oscillation signals. The scripts required for this are available under the following repository - .
-
-A brief overview of the steps taken:
-1) For each ASV and gene cluster, a time-series signal was calculated using the 'segmenTier/SegmenTools packages from the relative abundance values. 
-2) The time-series signals were extracted using the 'fprocessTimeseries' function from the 'segmenTier' package.
-
