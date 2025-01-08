@@ -28,9 +28,11 @@ The analysis was conducted as follows:
 4) Filter the ASV and gene cluster relative abundance tables to retain only those with a single oscillation signal each annual cycle. 
 5) Group annually oscillating gene clusters by functional annotation (according to matching EGGNOG seed ortholog).
 
+The functional clusters were then subject to the same oscillation signal determination as outlined above.
+
 # Network analysis
 
-We identified the ASVs and gene clusters that exhibited a single oscillation in each annual cycle, outlined above. We then used the relative abundance of annually oscillating ASVs and annually oscillating functions (see no. 5 above) to build a co-occurrence network according to the following steps:
+We identified the ASVs and functions that exhibited a single oscillation in each annual cycle, outlined above. We then used their relative abundance information to build a co-occurrence network using the script - [FRAM_RAS_F4_time_series_construct_network.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_construct_network.r):
 
 1) The signals of annually oscillating ASVs and functional clusters were compared through pairwise Pearson's correlation, with multiple testing correction using the 'FDR' method.
 2) Positive correlation coefficients >0.7 that had a p-value <0.05 were selected and used to construct a co-occurrence network with the igraph pacakage.
