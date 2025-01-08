@@ -4,7 +4,7 @@ The amplicon data comprised both 16S rRNA gene sequences obtained from 97 time p
  
 All of the scripts used to process the amplicon data, perform statistical analysis and generate the figures presented in the paper are provided under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository.
 
-In order to be able to execute the scripts, we have placed all of the necessary derived data files under a single repository [here](https://doi.org/10.17617/3.CA8MQY). All the data files in that repository should be downloaded into a single directory and that directory should be set as the 'working directory' in the R scripts.
+In order to be able to execute the scripts, we have placed all of the necessary derived data files under a single repository [here](https://zenodo.org/records/14586635). All the data files in that repository should be downloaded into a single directory and that directory should be set as the 'working directory' in the R scripts.
 
 On this wiki page, we provide a broad overview of the steps taken during the analysis along with example code of how certain functions were run, but to recreate the analysis then use the provided scripts and data files.
 
