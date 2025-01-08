@@ -9,7 +9,8 @@ On this wiki page, we provide an overview and description of the scripts/data us
 
 # Determination of oscillation signals
 
-The relative abundance profile of filtered ASVs and metagenome gene clusters were used to calculate oscillation signals. The scripts required for this are available under the following repository - .
+The relative abundances of ASVs and metagenome gene clusters were subject to Fourier transformation followed by the determination of oscillation signals (phase and frequency of fourier transformed abundance dynamics). To achieve this, we used the script - [FRAM_RAS_F4_time_series_determine_oscillation_signal.R
+](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.R). 
 
 A brief overview of the steps taken:
 1) For each ASV and gene cluster, a time-series signal was calculated using the 'segmenTier/SegmenTools packages from the relative abundance values. 
@@ -17,7 +18,7 @@ A brief overview of the steps taken:
 
 # Analysing the oscillation signals of ASVs and gene clusters
 
-We analysed the oscillation signals using the script - [FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R).
+We analysed the oscillation signal patterns using the script - [FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R).
 
 The analysis was conducted as follows:
 1) Determine the number of ASVs/gene clusters with different oscillation signal frequencies, e.g. one, two, three oscillation signals each year.
