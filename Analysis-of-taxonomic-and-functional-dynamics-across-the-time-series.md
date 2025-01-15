@@ -55,19 +55,21 @@ We compared how the composition of microbial and microeukaryotic communities cha
 
 4) The convex hull areas of samples derived from the same month were calculated to provide a proxy for how similar the recurrent communities were each year.
 
-
 # Determination of oscillation signals
 
-The relative abundances of ASVs and metagenome gene clusters were subject to Fourier transformation followed by the determination of oscillation signals (phase and frequency of fourier transformed abundance dynamics). To achieve this, we used the script - [FRAM_RAS_F4_time_series_determine_oscillation_signal.R
-](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.R). 
+Script 1: [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
+Script 2: [FRAM_RAS_F4_time_series_determine_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.r)
+
+The relative abundances of ASVs and gene clusters were subject to Fourier transformation followed by the determination of oscillation signals (phase and frequency of fourier transformed abundance dynamics).  
 
 A brief overview of the steps taken:
-1) For each ASV and gene cluster, a time-series signal was calculated using the 'segmenTier/SegmenTools packages from the relative abundance values. 
-2) The time-series signals were extracted using the 'fprocessTimeseries' function from the 'segmenTier' package.
+1) For each ASV and gene cluster, interpolate relative abundances to a daily scale
+2) Calculate time-series signal (oscillation phase and frequency) from interpolated relative abundances using the segmenTier/SegmenTools packages. 
+3) Extract time-series signals using the 'fprocessTimeseries' function from the 'segmenTier' package.
 
 # Analysing the oscillation signals of ASVs and gene clusters
 
-We analysed the oscillation signal patterns using the script - [FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_oscillation_signal_analysis.R).
+Script: [FRAM_RAS_WSC_time_series_analyse_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_analyse_oscillation_signal.r).
 
 The analysis was conducted as follows:
 1) Determine the number of ASVs/gene clusters with different oscillation signal frequencies, e.g. one, two, three oscillation signals each year.
