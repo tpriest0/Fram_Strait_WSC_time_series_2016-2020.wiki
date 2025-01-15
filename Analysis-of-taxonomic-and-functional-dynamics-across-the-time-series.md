@@ -81,23 +81,29 @@ The analysis was conducted as follows:
 
 The functional clusters were then subject to the same oscillation signal determination as outlined above.
 
-# Network analysis
+# Construct correlation network and identify microbiome modules
 
-We identified the ASVs and functions that exhibited a single oscillation in each annual cycle, outlined above. We then used their relative abundance information to build a co-occurrence network using the script - [FRAM_RAS_F4_time_series_construct_network.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_construct_network.r):
+Script: [FRAM_RAS_F4_time_series_construct_network.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_construct_network.r)
+
+We assessed the correlations between annually oscillating ASVs and functional clusters and used this information to construct a correlation network.
+
+In brief:
 
 1) The signals of annually oscillating ASVs and functional clusters were compared through pairwise Pearson's correlation, with multiple testing correction using the 'FDR' method.
-2) Positive correlation coefficients >0.7 that had a p-value <0.05 were selected and used to construct a co-occurrence network with the igraph pacakage.
-3) The resulting network was visualised and annotated using Cytoscape with the 'Edge-weight Spring-Embedded Layout'.
+2) Positive correlation coefficients >0.7 with an adjusted p-value <0.05 were selected and used to construct a co-occurrence network with the igraph pacakage.
+3) Cluster nodes in network using the Louvain algorithm to identify microbiome modules
 
 # Analysis of network modules
 
-Based on the correlation between ASVs and functional clusters oscillation signals, modules were identified within the network. Modules comprise ASVs and functional clusters that exhibit co-occurring oscillations. Analysis of the network modules was performed using the [FRAM_RAS_WSC_time_series_network_module_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_network_module_analysis.R) script.
+Script: [FRAM_RAS_WSC_time_series_network_module_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_network_module_analysis.R)
+
+The identified microbiome modules from the network comprise ASVs and functional clusters that exhibit co-occurring oscillations. Once the modules had been defined, a series of analysis was performed to assess the diversity and composition of module components and the dynamics of these over the time series.
 
 A brief outline of the analysis steps:
-1) Determine the number of ASVs/functional clusters within each module
-2) Determine the fraction of the community (relative abundance) captured by the modules ASVs and functional clusters (Figure 4)
-3) Assess the fluctuations in relative abundance of modules with environmental conditions - undertaken following the same analysis outlined under 'Assess changes in alpha-diversity across environmental gradients'
-4) Compare the taxonomic and functional composition of modules (Figure 5)
+1) Determine the number of ASVs/functional clusters within each module. To account for potential influence of temporally variable sampling frequency and differences in sequencing depth, subset the ASV and functional cluster profiles to include only a single sample from each month and then rarefy counts and compare the diversity of components associated with modules. This subsampling and diversity estimation was iteratively repeated.
+2) Determine the fraction of the community (relative abundance) captured by the modules ASVs and functional clusters.
+3) Assess the fluctuations in relative abundance of modules with environmental conditions.
+4) Compare the taxonomic and functional composition of modules:
       - Taxonomic composition: we compared the ten most abundant ASVs in each module
       
       - Functional composition based on KEGG metabolisms: functional clusters annotated by KEGG were mapped to KEGG metabolic modules. The focus of the 
@@ -105,6 +111,5 @@ A brief outline of the analysis steps:
       modules. 
       
       - Functional composition based on Carbohydrate-Active Enyzmes (CAZymes): In addition to assessing KEGG metabolisms, we also compared the functional clusters that were annotated as CAZymes.
-5) Identify microeukaryotic ASVs that co-oscillated with the microbial ASVs within network modules. Pearson's correlations between microeukaryotic and microbial ASVs were performed. Those with a positive coefficient >0.7 and a an adjusted p-value <0.05 were retained. These correlations were then visualised as a Chord Diagram (Figure 6) 
 
 
