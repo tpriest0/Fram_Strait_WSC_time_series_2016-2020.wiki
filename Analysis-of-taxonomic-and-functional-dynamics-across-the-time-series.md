@@ -14,7 +14,7 @@ A brief description of the analysis in that script follows:
 
 ### Calculate alpha-diversity metrics
 
-We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity, using the script - [FRAM_RAS_WSC_time_series_env_conditions_and_diversity.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_env_conditions_and_diversity.R). 
+We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity.
 
 To do this, we rarefied the ASV profiles and calculated each metric 100 times. From this, we calculated the mean and standard error of each metric. The values presented in Figure 2 of the paper represent the mean values of the 100 iterations. (see 'calculate_alpha_div' function in above script).
 
