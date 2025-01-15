@@ -22,18 +22,6 @@ The resulting ORFs from each of the 47 metagenomes were concatenated into a sing
 
 `mmseqs createtsv output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-db output_files/FRAM_RAS_F4_proteins_all-nt-linclust-db output_files/GENE_CLUSTER_REPS-info.txt --threads 100`
 
-# Functional annotation of gene catalogue
-
-The gene cluster representatives from the gene catalogue were functionally annotated against the eggnog database using the emapper.py script. To maximise computational speed of this step, the emapper.py was run in a two stage process with the following code:
-
-`emapper.py -m diamond --no_annot --output OUTPUT_PREFIX --output_dir eggnog_output/ \
---data_dir eggnog_data_directory/ --cpu 25 -i GENE_CLUSTER_REPS.fa 
---query_cover 60 --pident 40`
-
-`emapper.py -m no_search --dbmem --annotate_hits_table eggnog_output/OUTPUT_PREFIX.emapper.seed_orthologs \
---data_dir eggnog_data_directory/ --temp_dir emapper_tmp_dir --no_file_comments \
--o eggnog_output/OUTPUT_PREFIX-OG-annotations.txt --cpu 25`
-
 # Taxonomic classification of gene clusters
 
 To further enrich the information contained within the gene cluster catalogue, we performed a taxonomic classification against GTDB species representatives. This was undertaken using a custom pipeline that we have described previously - [see here for detailed overview](https://github.com/tpriest0/FRAM_STRAIT_WSC20_data_analysis/wiki/Taxonomic-and-functional-profiling-of-PacBio-HiFi-read-metagenomes).
@@ -47,34 +35,32 @@ A brief overview of taxonomic classification:
 4) Combine the taxonomic classifications of all proteins contained within a PacBio read and perform last common ancestor to assign a taxonomy at the read level
 5) Gene cluster representative taxonomies were orphaned from the read taxonomies.
 
+# Functional annotation of gene catalogue
+
+The gene cluster representatives from the gene catalogue were functionally annotated against the eggnog database using the emapper.py script. To maximise computational speed of this step, the emapper.py was run in a two stage process with the following code:
+
+`emapper.py -m diamond --no_annot --output OUTPUT_PREFIX --output_dir eggnog_output/ \
+--data_dir eggnog_data_directory/ --cpu 25 -i GENE_CLUSTER_REPS.fa 
+--query_cover 60 --pident 40`
+
+`emapper.py -m no_search --dbmem --annotate_hits_table eggnog_output/OUTPUT_PREFIX.emapper.seed_orthologs \
+--data_dir eggnog_data_directory/ --temp_dir emapper_tmp_dir --no_file_comments \
+-o eggnog_output/OUTPUT_PREFIX-OG-annotations.txt --cpu 25`
+
 # Generation of functional cluster catalogue
 
 In addition to a gene cluster catalogue, we also generated a functional cluster catalogue. This was achieved by grouping the gene clusters based on agreeing functional annotations from eggnog. 
 
-To achieve this, we first assigned a single functional annotation to each gene cluster based on the annotation of the matching eggnog seed ortholog. The function was assigned using the information the KEGG, CAZy and PFAM columns in the emapper annotation file. However, we set a priority, to ensure only a single functional annotation for each seed ortholog. Thus, functions were assigned firstly by an annotation to a KEGG orthologous group, followed by an annotation to a CAZy, followed by an annotation to a PFAM family, while those lacking any annotations were labelled as 'Unassigned'. The below code was used for this:
+To achieve this, we first assigned a single functional annotation to each gene cluster based on the annotation of the matching eggnog seed ortholog. The function was assigned using the information the KEGG, CAZy and PFAM columns in the emapper annotation file. However, we set a priority, to ensure only a single functional annotation for each seed ortholog. Thus, functions were assigned firstly by an annotation to a KEGG orthologous group, followed by an annotation to a CAZy, followed by an annotation to a PFAM family, while those lacking any annotations were labelled as 'Unassigned'. An overview of the steps taken is as follows: 
 
-1) Annotation against EGGNOG v5 databases using emapper.py script:
-`emapper.py \
--m diamond \
--i INPUT_PROTEINS.faa \
---dbmem \
--o OUTPUT_PREFIX \
---output_dir OUTPUT_DIR \
---data_dir EGGNOG_DB_DIR \
---cpu 100 \
---query_cover 80 \
---pident 40 \
---sensmode more-sensitive \
---pfam_realign realign`
-
-2) Extract annotations from emapper annotations file following the preferences outlined above. This will create a file with a single annotation for each protein query.
+1) Extract a single functional annotation for each gene cluster from the emapper annotation file following the annotation preferences outlined above (KEGG > CAZyDB > PFAM). 
 `awk 'BEGIN{FS=OFS="\t"}{print $1,$2,$12,$19,$21}' EMAPPER_ANNOTATIONS_FILE.txt | awk 'BEGIN{FS=OFS="\t"}{if ($3 ~ /ko/) print $1,$2,$3; else if ($4 !~ /^-/) print $1,$2,$4; else if ($5 !~ /^-/) print $1,$2,$5; else print $1,$2,"Unassigned"}' > gene_clust_to_eggnog_seed_to_function.txt`
 
 3) Identify all unique functional annotations, assign them an alphanumeric identifier and add these functional cluster identifiers back to refined annotations table:
 
-`cut -f3 gene_clust_to_eggnog_seed_to_function.txt | sort | uniq | awk 'BEGIN{FS=OFS="\t";x=1}{print "Func_"x++,$2}'`
+`cut -f3 gene_clust_to_eggnog_seed_to_function.txt | sort | uniq | awk 'BEGIN{FS=OFS="\t";x=1}{print "Func_"x++,$2}' > temp.txt`
 
-`awk 'BEGIN{FS=OFS="\t"}FNR==NR{a[$1]=$2;next}{if ($3 in a) print a[$1],$3,$2,$1}' > gene_clust_to_func_clust_to_function.txt`
+`awk 'BEGIN{FS=OFS="\t"}FNR==NR{a[$1]=$2;next}{if ($3 in a) print a[$1],$3,$2,$1}' temp.txt gene_clust_to_eggnog_seed_to_function.txt > gene_clust_to_func_clust_to_function.txt`
 
 The produced table will contain gene cluster ID to functional cluster ID to functional annotation.
 
