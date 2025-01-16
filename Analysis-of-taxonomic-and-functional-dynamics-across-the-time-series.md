@@ -10,13 +10,15 @@ Prior to performing any analysis, the [FRAM_RAS_F4_time_series_preprocessing_dat
 
 # Alpha and beta diversity analysis
 
-**Script:** [FRAM_RAS_F4_time_series_env_conditions_and_diversity.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_env_conditions_and_diversity.r)
+### Script: 
+[FRAM_RAS_F4_time_series_env_conditions_and_diversity.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_env_conditions_and_diversity.r)
 
-**Dependencies:** The script for this analysis relies on the output of [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r)
+### Dependencies: 
+The script for this analysis relies on the output of [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r)
 
-A brief description of the analysis in that script follows:
+### Description of analysis:
 
-### Calculate alpha-diversity metrics
+**Calculate alpha-diversity metrics**
 
 We compared samples through alpha diversity metrics, including richness, evenness and Shannon diversity.
 
