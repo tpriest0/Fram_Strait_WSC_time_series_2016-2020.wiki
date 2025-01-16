@@ -1,10 +1,12 @@
 On this wiki page, we provide an overview of the statistical analysis used to assess taxonomic and functional dynamics in the WSC microbiome over the four year time series.
 
-To recreate the complete analysis, the scripts described on this page must be executed in the presented order. All of the mentioned scripts are available under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository. 
+The page is divided into sections that represent the different types of analysis performed. Each section contains a brief description of the analysis steps and is accompanied by an R script that can be used to recreate the analysis All scripts are available under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository. As the analyses are run sequentially, some of the sections depend on outputs from previous analyses, these are explained in the respective sections.
 
 The data files required to run the scripts are provided under a separate repository [here](https://zenodo.org/records/14586635). All the data files in that repository should be downloaded into a single directory, which is set as the working directory for the scripts. 
 
 At the top of each script, several directories for input and output data need to be set. These must be set the same across all scripts to ensure correct functionality.
+
+Prior to performing any analysis, the [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r) script must be run, as this applies a filtering to the raw data tables and generates relative abundance profiles required by all other scripts. 
 
 # Alpha and beta diversity analysis
 
@@ -57,9 +59,12 @@ We compared how the composition of microbial and microeukaryotic communities cha
 
 # Determination of oscillation signals
 
-Script 1: [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
-Script 2: [FRAM_RAS_F4_time_series_determine_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.r)
+**Script 1:** [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
+**Script 2: ** [FRAM_RAS_F4_time_series_determine_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.r)
 
+**Dependencies:** The scripts for this analysis depend on the output of [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r)
+
+**Description**
 The relative abundances of ASVs and gene clusters were subject to Fourier transformation followed by the determination of oscillation signals (phase and frequency of fourier transformed abundance dynamics).  
 
 A brief overview of the steps taken:
