@@ -6,15 +6,12 @@ The data files required to run the scripts are provided under a separate reposit
 
 At the top of each script, several directories for input and output data need to be set. These must be set the same across all scripts to ensure correct functionality.
 
-_**Prior to performing any analysis**_: the [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r) script must be run, as this applies a filtering to the raw data tables and generates relative abundance profiles required by all other scripts. 
+_**Prior to performing any analysis**_: the [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r) script **must be run**, as this applies a filtering to the raw data tables and generates relative abundance profiles required by all other scripts. 
 
 # Alpha and beta diversity analysis
 
 ### Scripts: 
 [FRAM_RAS_F4_time_series_env_conditions_and_diversity.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_env_conditions_and_diversity.r)
-
-### Dependencies: 
-The scripts for this analysis depend on the output of [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r)
 
 ### Description:
 
@@ -68,9 +65,6 @@ We compared how the composition of microbial and microeukaryotic communities cha
 
 [FRAM_RAS_F4_time_series_determine_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.r)
 
-### Dependencies: 
-The scripts for this analysis depend on the output of [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r)
-
 ### Description:
 The relative abundances of ASVs and gene clusters were subject to Fourier transformation followed by the determination of oscillation signals (phase and frequency of fourier transformed abundance dynamics).  
 
@@ -81,7 +75,7 @@ In brief, this was achieved through the following steps:
 
 # Analyse the oscillation signals of ASVs and gene clusters
 
-### Script: 
+### Scripts: 
 [FRAM_RAS_WSC_time_series_analyse_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_analyse_oscillation_signal.r)
 
 ### Dependencies: 
@@ -104,12 +98,11 @@ The functional clusters were then subject to the same oscillation signal determi
 
 # Construct correlation network and identify microbiome modules
 
-### Script: 
+### Scripts: 
 [FRAM_RAS_F4_time_series_construct_network.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_construct_network.r)
 
 ### Dependencies: 
 The scripts for this analysis depend on the output of the abundance interpolation script and the analysis of oscillation signals script:
-
 [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
 
 [FRAM_RAS_WSC_time_series_analyse_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_analyse_oscillation_signal.r)
@@ -125,9 +118,16 @@ In brief:
 
 # Analysis of network modules
 
-### Script: 
+### Scripts: 
 [FRAM_RAS_WSC_time_series_network_module_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_network_module_analysis.R)
 
+### Dependencies: 
+The scripts for this analysis depend on the output of the oscillation signal analysis script and the network construction script:
+[FRAM_RAS_WSC_time_series_analyse_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_analyse_oscillation_signal.r)
+
+[FRAM_RAS_F4_time_series_construct_network.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_construct_network.r)
+
+### Description: 
 The identified microbiome modules from the network comprise ASVs and functional clusters that exhibit co-occurring oscillations. Once the modules had been defined, a series of analysis was performed to assess the diversity and composition of module components and the dynamics of these over the time series.
 
 A brief outline of the analysis steps:
