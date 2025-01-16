@@ -10,8 +10,11 @@ _**Prior to performing any analysis**_: the [FRAM_RAS_F4_time_series_preprocessi
 
 # Alpha and beta diversity analysis
 
-### Script: 
+### Scripts: 
 [FRAM_RAS_F4_time_series_env_conditions_and_diversity.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_env_conditions_and_diversity.r)
+
+### Dependencies: 
+The scripts for this analysis depend on the output of [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r)
 
 ### Description:
 
@@ -62,6 +65,7 @@ We compared how the composition of microbial and microeukaryotic communities cha
 
 ### Scripts:
 [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
+
 [FRAM_RAS_F4_time_series_determine_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.r)
 
 ### Dependencies: 
@@ -83,6 +87,7 @@ In brief, this was achieved through the following steps:
 ### Dependencies: 
 The scripts for this analysis depend on the output of the two scripts for determining oscillation signals:
 [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
+
 [FRAM_RAS_F4_time_series_determine_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_determine_oscillation_signal.r)
 
 ### Description:
@@ -104,7 +109,9 @@ The functional clusters were then subject to the same oscillation signal determi
 
 ### Dependencies: 
 The scripts for this analysis depend on the output of the abundance interpolation script and the analysis of oscillation signals script:
+
 [FRAM_RAS_F4_time_series_interpolate_abundances.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_interpolate_abundances.r)
+
 [FRAM_RAS_WSC_time_series_analyse_oscillation_signal.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_analyse_oscillation_signal.r)
 
 ### Description: 
