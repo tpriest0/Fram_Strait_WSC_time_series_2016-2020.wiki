@@ -13,7 +13,7 @@ In brief:
 
 # Preprocessing of amplicon sequence variants
 
-Prior to conducting any analysis, the generated ASV count table was processed using the script - [FRAM_RAS_WSC_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_preprocessing_data.r).
+Prior to conducting any analysis, the generated ASV count table was processed using the script - [FRAM_RAS_F4_time_series_preprocessing_data.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_preprocessing_data.r).
 
 Pre-processing of amplicon sequence variants included:
 1) Remove ASVs present in <3 samples with <3 counts
