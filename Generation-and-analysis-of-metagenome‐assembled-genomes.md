@@ -42,6 +42,6 @@ The final dereplicated set of metagenome-assembled genomes were taxonomically cl
 
 The abundance of species-representative MAGs was determined based on the average depth of coverage of four ribosomal proteins (large subunit 3, large subunit 4, large subunit 6 and small subunit 8). The average depth of the four ribosomal protein sequences was already used to estimate the number of genomes sequenced in each metagenome. The same sequences, extracted from the raw PacBio HiFi reads, were competitively aligned against the species-representative MAGs using minimap2 v2.12 (parameters: -ax map_hifi --sam-hit-only). For each MAG, we calculated the average depth of aligned ribosomal protein gene sequences and took the quotient between this value and the average depth on the metagenomic read level, resulting in values that represent proportions of genomes sequenced. 
 
-The abundance values of the MAGs were analysed using the script [FRAM_RAS_F4_MAG_abundance_and_composition.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_MAG_abundance_and_composition.r).
+The abundance values of the MAGs were analysed using the script [FRAM_RAS_F4_time_series_MAG_abundance_and_composition.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_MAG_abundance_and_composition.r).
 
 
