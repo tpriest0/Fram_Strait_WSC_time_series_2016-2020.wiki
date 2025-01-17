@@ -119,7 +119,7 @@ In brief:
 # Analysis of network modules
 
 ### Scripts: 
-[FRAM_RAS_WSC_time_series_network_module_analysis.R](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_WSC_time_series_network_module_analysis.R)
+[FRAM_RAS_F4_time_series_network_module_analysis.r](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/blob/main/Scripts/FRAM_RAS_F4_time_series_network_module_analysis.r)
 
 ### Dependencies: 
 The scripts for this analysis depend on the output of the oscillation signal analysis script and the network construction script:
