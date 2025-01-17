@@ -2,7 +2,7 @@ On this wiki page, we provide an overview of the statistical analysis used to as
 
 The page is divided into sections that represent the different types of analysis performed. Each section contains a brief description of the analysis steps and is accompanied by an R script that can be used to recreate the analysis All scripts are available under the [Scripts](https://github.com/tpriest0/Fram_Strait_WSC_time_series_2016-2020/tree/main/Scripts) section of this repository. As the analyses are run sequentially, some of the sections depend on outputs from previous analyses, these are explained in the respective sections.
 
-The data files required to run the scripts are provided under a separate repository [here](https://zenodo.org/records/14586635). All the data files in that repository should be downloaded into a single directory, which is set as the working directory for the scripts. 
+The data files required to run the scripts are provided under a separate repository [here](https://zenodo.org/records/14586634). All the data files in that repository should be downloaded into a single directory, which is set as the working directory for the scripts. 
 
 At the top of each script, several directories for input and output data need to be set. These must be set the same across all scripts to ensure correct functionality.
 
